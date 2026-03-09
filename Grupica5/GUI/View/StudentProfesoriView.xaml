@@ -1,0 +1,28 @@
+﻿<Window x:Class="Gui.View.StudentProfesoriView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Profesori kod studenta" Width="760" Height="520"
+        WindowStartupLocation="CenterOwner">
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="{Binding Naslov}" FontWeight="Bold" VerticalAlignment="Center"/>
+            <TextBlock Text="  |  Pretraga: " Margin="12,0,6,0" VerticalAlignment="Center"/>
+            <TextBox x:Name="SearchBox" Width="240" TextChanged="SearchBox_TextChanged"/>
+        </StackPanel>
+
+        <DataGrid x:Name="ProfesoriGrid" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Ime"     Binding="{Binding Ime}"     Width="*"/>
+                <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
+                <DataGridTextColumn Header="Predmeti (nepoloženi)" Binding="{Binding PredmetiNazivi}" Width="2*">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                            <Setter Property="ToolTip" Value="{Binding PredmetiToolTip}"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

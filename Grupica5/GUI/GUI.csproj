@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="resources\add.png" />
+    <None Remove="resources\add.png.png" />
+    <None Remove="resources\delete.png" />
+    <None Remove="resources\edit.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Grupica5\Grupica5.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="resources\add.png" />
+    <Resource Include="resources\delete.png" />
+    <Resource Include="resources\edit.png" />
+  </ItemGroup>
+
+</Project>

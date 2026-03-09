@@ -1,0 +1,82 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- App / opšti -->
+    <sys:String x:Key="App.Title">Studentska služba</sys:String>
+    <sys:String x:Key="Menu.File">Fajl</sys:String>
+    <sys:String x:Key="Menu.New">Novi</sys:String>
+    <sys:String x:Key="Menu.Save">Sačuvaj</sys:String>
+    <sys:String x:Key="Menu.Open">Otvori</sys:String>
+    <sys:String x:Key="Menu.Close">Izađi</sys:String>
+    <sys:String x:Key="Menu.Edit">Izmena</sys:String>
+    <sys:String x:Key="Menu.Delete">Izbriši</sys:String>
+    <sys:String x:Key="Menu.Help">Pomoć</sys:String>
+    <sys:String x:Key="Menu.About">O nama</sys:String>
+    <sys:String x:Key="Menu.Language">Jezik</sys:String>
+    <sys:String x:Key="Lang.Serbian">Srpski</sys:String>
+    <sys:String x:Key="Lang.English">English</sys:String>
+
+    <!-- Kategorije-->
+    <sys:String x:Key="Ct.Student">Student</sys:String>
+    <sys:String x:Key="Ct.Professor">Profesor</sys:String>
+    <sys:String x:Key="Ct.Subject">Predmet</sys:String>
+    <sys:String x:Key="Ct.Department">Katedra</sys:String>
+    <sys:String x:Key="Ct.Dept-Subj">Department-Subjects</sys:String>
+    <sys:String x:Key="Ct.SubjList">Lista predmeta</sys:String>
+    <sys:String x:Key="Ct.DelDept">Obriši katedru</sys:String>
+
+    <!-- Dugmad -->
+    <sys:String x:Key="Btn.Confirm">Potvrdi</sys:String>
+    <sys:String x:Key="Btn.Cancel">Odustani</sys:String>
+    <sys:String x:Key="Btn.Add">Dodaj</sys:String>
+    <sys:String x:Key="Btn.Remove">Ukloni</sys:String>
+    <sys:String x:Key="Btn.Search">Pretraga</sys:String>
+    <sys:String x:Key="Btn.Exam">Polaganje</sys:String>
+    <sys:String x:Key="Btn.ShowProf">Prikaži profesore</sys:String>
+    <sys:String x:Key="Btn.SetHeadOfDept">Postavi šefa katedre</sys:String>
+    <sys:String x:Key="Btn.Conditions">Uslov za studenate </sys:String>
+    <sys:String x:Key="Btn.AddSubj">Dodaj Predmet</sys:String>
+    
+
+
+    <!-- Labele / naslovi -->
+    <sys:String x:Key="Lbl.Index">Broj Indeksa</sys:String>
+    <sys:String x:Key="Lbl.NameS">Ime</sys:String>
+    <sys:String x:Key="Lbl.Lastname">Prezime</sys:String>
+    <sys:String x:Key="Lbl.Year">Godina studija</sys:String>
+    <sys:String x:Key="Lbl.Status">Status</sys:String>
+    <sys:String x:Key="Lbl.GPA">Prosek</sys:String>
+    <sys:String x:Key="Lbl.Title">Zvanje</sys:String>
+    <sys:String x:Key="Lbl.Email">Email</sys:String>
+    <sys:String x:Key="Lbl.Code">Šifra</sys:String>
+    <sys:String x:Key="Lbl.Name">Naziv</sys:String>
+    <sys:String x:Key="Lbl.HeadOfDept">Šef katedre (ID)</sys:String>
+    <sys:String x:Key="Lbl.NoOFProf">Broj Profesora</sys:String>
+    <sys:String x:Key="Lbl.Semester">Semestar</sys:String>
+    <sys:String x:Key="Lbl.ESPB">ESPB</sys:String>
+
+    <!-- Enum/option vrednosti koje se vide u UI -->
+    <sys:String x:Key="Enum.Semester.Summer">Letnji</sys:String>
+    <sys:String x:Key="Enum.Semester.Winter">Zimski</sys:String>
+
+
+    <!-- Uputstva -->
+    <sys:String x:Key="Hnt.SelectSubjectAndAdd">Označi predmet i klikni Dodaj</sys:String>
+    <sys:String x:Key="Hnt.DeptSubjectsRemove">Predmeti na katedri — označi i klikni Izbaci</sys:String>
+   
+
+
+    <!-- Poruke / titlovi za MessageBox -->
+    <sys:String x:Key="Msg.ErrorTitle">Greška</sys:String>
+    <sys:String x:Key="Msg.SuccessTitle">Uspeh</sys:String>
+    <sys:String x:Key="Err.CodeAndNameRequired">Šifra i naziv su obavezni.</sys:String>
+    <sys:String x:Key="Err.DepartmentDuplicate">Katedra sa ovom šifrom već postoji.</sys:String>
+    <sys:String x:Key="Info.SelectDepartment">Izaberite katedru.</sys:String>
+    <sys:String x:Key="Info.SelectProfessor">Izaberite profesora sa liste.</sys:String>
+    <sys:String x:Key="Warn.HeadRequirements">
+        Šef katedre može biti samo redovni/vanredni profesor sa najmanje 5 godina staža.
+    </sys:String>
+    <sys:String x:Key="Msg.HeadSet">Šef katedre je uspešno postavljen.</sys:String>
+    <sys:String x:Key="Msg.DeleteConfirm">Da li sigurno želite da obrišete?</sys:String>
+</ResourceDictionary>

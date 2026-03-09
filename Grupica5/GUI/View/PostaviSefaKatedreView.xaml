@@ -1,0 +1,63 @@
+﻿<Window x:Class="Gui.View.PostaviSefaKatedreView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Postavljanje šefa katedre" Width="720" Height="520"
+        WindowStartupLocation="CenterOwner">
+
+    <DockPanel Margin="14">
+
+        <!-- Gornji red: izbor katedre i trenutni šef -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Katedra:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            <ComboBox x:Name="CmbKatedra"
+                      Width="260" Margin="6,0,12,0"
+                      DisplayMemberPath="NazivKatedre"
+                      SelectedValuePath="SifraKatedre"
+                      SelectionChanged="CmbKatedra_SelectionChanged"/>
+            <TextBlock Text="Trenutni šef:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            <TextBlock x:Name="TxtSef"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"
+                       Margin="6,0,0,0"/>
+        </StackPanel>
+
+        <!-- Pretraga -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Pretraga:" VerticalAlignment="Center"/>
+            <TextBox x:Name="SearchBox"
+                     Width="260" Margin="6,0,0,0"
+                     ToolTip="Pretraga po imenu, prezimenu ili zvanju"
+                     TextChanged="Any_Refresh"/>
+        </StackPanel>
+
+        <!-- Lista profesora -->
+        <DataGrid x:Name="ProfGrid"
+            DockPanel.Dock="Top"
+            MaxHeight="280"
+            AutoGenerateColumns="False"
+            IsReadOnly="True"
+            SelectionMode="Single"
+            Margin="0,0,0,10"
+            CanUserAddRows="False" CanUserDeleteRows="False"
+            AlternatingRowBackground="#FFF8F8F8"
+            GridLinesVisibility="Horizontal"
+            ScrollViewer.VerticalScrollBarVisibility="Auto"
+            ScrollViewer.CanContentScroll="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding ID}" Width="70"/>
+                <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
+                <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
+                <DataGridTextColumn Header="Zvanje" Binding="{Binding Zvanje}" Width="1.3*"/>
+                <DataGridTextColumn Header="Staž (god.)" Binding="{Binding GodineStaza}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Dugmad -->
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" >
+            <Button Content="Postavi šefa" Width="140" Height="32"
+            Click="Postavi_Click"
+            ToolTip="Postavlja izabranog profesora za šefa izabrane katedre"/>
+            <Button Content="Zatvori" Width="100" Height="32" IsCancel="True"/>
+        </StackPanel>
+    </DockPanel>
+</Window>

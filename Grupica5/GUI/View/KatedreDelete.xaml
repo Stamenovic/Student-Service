@@ -1,0 +1,21 @@
+﻿<Window x:Class="GUI.View.KatedreDelete"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Obriši katedru" Height="170" Width="420" WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Da li ste sigurni da želite da obrišete izabranu katedru?"
+                   TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Otkaži" Width="90" Margin="0,0,8,0" Click="Cancel_Click"/>
+            <Button Content="Obriši" Width="110" Click="Confirm_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

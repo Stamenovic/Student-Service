@@ -1,0 +1,44 @@
+﻿<Window x:Class="GUI.View.PredmetiAdd"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GUI.View"
+        mc:Ignorable="d"
+        Title="Dodaj Predmet" Height="400" Width="480">
+    <Grid>
+        <!-- ScrollViewer omogućava skrolovanje u slučaju previše sadržaja -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+                <TextBlock Text="Šifra predmeta:"/>
+                <TextBox x:Name="SifraPredmetaTextBox" Margin="0,5" />
+
+                <TextBlock Text="Naziv predmeta:"/>
+                <TextBox x:Name="NazivPredmetaTextBox" Margin="0,5" />
+
+                <TextBlock Text="Semestar:"/>
+                <ComboBox x:Name="SemestarComboBox" Margin="0,5">
+                    <ComboBoxItem Content="Letnji"/>
+                    <ComboBoxItem Content="Zimski"/>
+                </ComboBox>
+
+                <TextBlock Text="Godina studija:"/>
+                <TextBox x:Name="GodinaStudijaTextBox" Margin="0,5" />
+
+                <TextBlock Text="ESPB bodovi:"/>
+                <TextBox x:Name="ESPBTextBox" Margin="0,5" />
+
+                <TextBlock Text="Profesor:"/>
+                <ComboBox x:Name="ProfesorComboBox" Margin="0,5">
+                    <!-- Populate this with existing professors -->
+                </ComboBox>
+
+                <!-- Dugme za potvrdu ili odustajanje -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="20,10">
+                    <Button Content="Odustani" Width="100" Margin="10" Click="CancelButton_Click"/>
+                    <Button Content="Potvrdi" Width="100" Margin="10" Click="ConfirmButton_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

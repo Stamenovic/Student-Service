@@ -1,0 +1,79 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- App / general -->
+    <sys:String x:Key="App.Title">Student Service</sys:String>
+    <sys:String x:Key="Menu.File">File</sys:String>
+    <sys:String x:Key="Menu.New">New</sys:String>
+    <sys:String x:Key="Menu.Save">Save</sys:String>
+    <sys:String x:Key="Menu.Open">Open</sys:String>
+    <sys:String x:Key="Menu.Close">Close</sys:String>
+    <sys:String x:Key="Menu.Edit">Edit</sys:String>
+    <sys:String x:Key="Menu.Delete">Delete</sys:String>
+    <sys:String x:Key="Menu.Help">Help</sys:String>
+    <sys:String x:Key="Menu.About">About</sys:String>
+    <sys:String x:Key="Menu.Language">Language</sys:String>
+    <sys:String x:Key="Lang.Serbian">Srpski</sys:String>
+    <sys:String x:Key="Lang.English">English</sys:String>
+
+    <!-- Category -->
+    <sys:String x:Key="Ct.Student">Student</sys:String>
+    <sys:String x:Key="Ct.Professor">Professor</sys:String>
+    <sys:String x:Key="Ct.Subject">Subject</sys:String>
+    <sys:String x:Key="Ct.Department">Department</sys:String>
+    <sys:String x:Key="Ct.Dept-Subj">Department-Subjects</sys:String>
+    <sys:String x:Key="Ct.SubjList">List of subjects</sys:String>
+    <sys:String x:Key="Ct.DelDept">Delete Department</sys:String>
+
+    <!-- Buttons -->
+    <sys:String x:Key="Btn.Confirm">Confirm</sys:String>
+    <sys:String x:Key="Btn.Cancel">Cancel</sys:String>
+    <sys:String x:Key="Btn.Add">Add</sys:String>
+    <sys:String x:Key="Btn.Remove">Remove</sys:String>
+    <sys:String x:Key="Btn.Search">Search</sys:String>
+    <sys:String x:Key="Btn.Exam">Enter grade</sys:String>
+    <sys:String x:Key="Btn.ShowProf">Show Professors</sys:String>
+    <sys:String x:Key="Btn.SetHeadOfDept">Set Head of Department</sys:String>
+    <sys:String x:Key="Btn.Conditions">Condintions for students</sys:String>
+    <sys:String x:Key="Btn.AddSubj">Add Subject</sys:String>
+   
+
+
+    <!-- Labels / titles -->
+    <sys:String x:Key="Lbl.Index">Index number</sys:String>
+    <sys:String x:Key="Lbl.NameS">Name</sys:String>
+    <sys:String x:Key="Lbl.Lastname">Lastname</sys:String>
+    <sys:String x:Key="Lbl.Year">Year od study</sys:String>
+    <sys:String x:Key="Lbl.Status">Status</sys:String>
+    <sys:String x:Key="Lbl.GPA">GPA</sys:String>
+    <sys:String x:Key="Lbl.Title">Title</sys:String>
+    <sys:String x:Key="Lbl.Email">Email</sys:String>
+    <sys:String x:Key="Lbl.Code">Code</sys:String>
+    <sys:String x:Key="Lbl.Name">Name</sys:String>
+    <sys:String x:Key="Lbl.HeadOfDept">Head of Department (ID)</sys:String>
+    <sys:String x:Key="Lbl.NoOFProf">Number of Professors</sys:String>
+    <sys:String x:Key="Lbl.Semester">Semester</sys:String>
+    <sys:String x:Key="Lbl.ESPB">ECTS</sys:String>
+
+    <!-- Enum/options displayed in UI -->
+    <sys:String x:Key="Enum.Semester.Summer">Summer</sys:String>
+    <sys:String x:Key="Enum.Semester.Winter">Winter</sys:String>
+
+    <!-- Instructions -->
+    <sys:String x:Key="Hnt.SelectSubjectAndAdd">Mark Subject and click Add</sys:String>
+    <sys:String x:Key="Hnt.DeptSubjectsRemove">Subjects on Department- Select adn click Remove</sys:String>
+
+    <!-- Messages / MessageBox captions -->
+    <sys:String x:Key="Msg.ErrorTitle">Error</sys:String>
+    <sys:String x:Key="Msg.SuccessTitle">Success</sys:String>
+    <sys:String x:Key="Err.CodeAndNameRequired">Code and name are required.</sys:String>
+    <sys:String x:Key="Err.DepartmentDuplicate">A department with this code already exists.</sys:String>
+    <sys:String x:Key="Info.SelectDepartment">Select a department.</sys:String>
+    <sys:String x:Key="Info.SelectProfessor">Select a professor from the list.</sys:String>
+    <sys:String x:Key="Warn.HeadRequirements">
+        Head of department must be a full/associate professor with at least 5 years of service.
+    </sys:String>
+    <sys:String x:Key="Msg.HeadSet">Head of department set successfully.</sys:String>
+    <sys:String x:Key="Msg.DeleteConfirm">Are you sure you want to delete?</sys:String>
+</ResourceDictionary>

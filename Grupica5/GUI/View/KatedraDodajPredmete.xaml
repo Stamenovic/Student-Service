@@ -1,0 +1,93 @@
+﻿<Window x:Class="GUI.View.KatedraDodajPredmete"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Katedra — Predmeti" Height="520" Width="820"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize">
+    <Grid Margin="16">
+        <TabControl x:Name="Tabs">
+            <!-- TAB 1: Dodaj predmet -->
+            <TabItem Header="Dodaj predmet">
+                <DockPanel>
+                    <!-- Pretraga -->
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBox x:Name="SearchAdd" Width="260" Margin="0,0,8,0"
+                     TextChanged="SearchAdd_TextChanged"/>
+                        <TextBlock VerticalAlignment="Center" Opacity=".7"
+                       Text="Označi predmet i klikni Dodaj"/>
+                    </StackPanel>
+
+                    <!-- Dugmad dole -->
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                        <Button Content="Dodaj" Width="120" Height="32" Click="AddSelected_Click"/>
+                        <Button Content="Zatvori" Width="120" Height="32" Margin="8,0,0,0" Click="Close_Click"/>
+                    </StackPanel>
+
+                    <!-- Lista (zauzima celu širinu i visinu) -->
+                    <ListBox x:Name="LB_NotOnDept"
+                 SelectionMode="Extended"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="6">
+                                    <TextBlock Text="{Binding NazivPredmeta}" FontWeight="SemiBold"/>
+                                    <TextBlock>
+                            <Run Text="Šifra: "/><Run Text="{Binding SifraPredmeta}"/>
+                                    </TextBlock>
+                                    <TextBlock>
+                            <Run Text="Profesor: "/>
+                            <Run Text="{Binding PredmetniProfesor.Ime}"/>
+                            <Run Text=" "/>
+                            <Run Text="{Binding PredmetniProfesor.Prezime}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </TabItem>
+
+
+            <!-- TAB 2: Lista predmeta -->
+            <TabItem Header="Lista predmeta">
+                <DockPanel>
+                    <!-- Pretraga -->
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBox x:Name="SearchOn" Width="260" Margin="0,0,8,0"
+                     TextChanged="SearchOn_TextChanged"/>
+                        <TextBlock VerticalAlignment="Center" Opacity=".7"
+                       Text="Predmeti na katedri — označi i klikni Izbaci"/>
+                    </StackPanel>
+
+                    <!-- Dugmad dole -->
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                        <Button Content="Izbaci" Width="120" Height="32" Click="RemoveSelected_Click"/>
+                        <Button Content="Zatvori" Width="120" Height="32" Margin="8,0,0,0" Click="Close_Click"/>
+                    </StackPanel>
+
+                    <!-- Lista (zauzima celu širinu i visinu) -->
+                    <ListBox x:Name="LB_OnDept"
+                 SelectionMode="Extended"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="6">
+                                    <TextBlock Text="{Binding NazivPredmeta}" FontWeight="SemiBold"/>
+                                    <TextBlock>
+                            <Run Text="Šifra: "/><Run Text="{Binding SifraPredmeta}"/>
+                                    </TextBlock>
+                                    <TextBlock>
+                            <Run Text="Profesor: "/>
+                            <Run Text="{Binding PredmetniProfesor.Ime}"/>
+                            <Run Text=" "/>
+                            <Run Text="{Binding PredmetniProfesor.Prezime}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>

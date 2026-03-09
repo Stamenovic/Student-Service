@@ -1,0 +1,190 @@
+﻿<Window x:Class="GUI.View.StudentEdit"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Izmena studenta" Height="700" Width="620"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TabControl Grid.Row="0">
+
+            <!-- INFORMACIJE -->
+            <TabItem Header="Informacije">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12">
+                        <TextBlock Text="Ime" Margin="0,0,0,4"/>
+                        <TextBox x:Name="ImeTextBox" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Prezime" Margin="0,0,0,4"/>
+                        <TextBox x:Name="PrezimeTextBox" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Broj indeksa" Margin="0,0,0,4"/>
+                        <TextBox x:Name="BrojIndeksaTextBox" IsReadOnly="True" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Datum rođenja" Margin="0,0,0,4"/>
+                        <DatePicker x:Name="DatumRodjenjaDatePicker" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Adresa stanovanja" Margin="0,0,0,4"/>
+                        <TextBox x:Name="AdresaTextBox" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Kontakt telefon" Margin="0,0,0,4"/>
+                        <TextBox x:Name="KontaktTelefonTextBox" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Email adresa" Margin="0,0,0,4"/>
+                        <TextBox x:Name="EmailAdresaTextBox" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Status" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="StatusComboBox" Margin="0,0,0,10">
+                            <ComboBoxItem Content="Budžet"/>
+                            <ComboBoxItem Content="Samofinansiranje"/>
+                        </ComboBox>
+
+                        <TextBlock Text="Godina studija" Margin="0,0,0,4"/>
+                        <TextBox x:Name="GodinaStudijaTextBox" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Prosečna ocena" Margin="0,0,0,4"/>
+                        <TextBox x:Name="ProsekTextBox" IsReadOnly="True"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- POLOŽENI -->
+            <TabItem Header="Položeni">
+                <Grid Margin="0,6,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <Button x:Name="PonistiOcenuButton"
+                                Content="Poništi ocenu"
+                                Click="UkloniIzPolozenih_Click"
+                                MinWidth="110" Margin="0,0,6,0"/>
+                        <Button Content="Izmeni ocenu"
+                                Click="IzmeniOcenu_Click"
+                                MinWidth="110"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="PolozeniPredmetiDataGrid"
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              Margin="0,0,0,6">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Šifra predmeta" Binding="{Binding SifraPredmeta}" Width="*"/>
+                            <DataGridTextColumn Header="Naziv predmeta" Binding="{Binding PredmetNaziv}" Width="2*"/>
+                            <DataGridTextColumn Header="Ocena" Binding="{Binding VrednostOcene}" Width="Auto"/>
+                            <DataGridTextColumn Header="Datum" Binding="{Binding DatumPolaganja, StringFormat=\{0:dd.MM.yyyy\}}" Width="Auto"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="2" Orientation="Vertical" HorizontalAlignment="Right">
+                        <TextBlock x:Name="AvgGradeText"  Text="Prosečna ocena: 0.00" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="TotalEspbText" Text="Ukupno ESPB: 0"     FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- NEPOLOŽENI -->
+            <TabItem Header="Nepoloženi">
+                <Grid Margin="0,6,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Aktivirani Click handleri -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <Button Content="Dodaj"  MinWidth="90" Margin="0,0,6,0" Click="DodajNepolozeni_Click"/>
+                        <Button Content="Obriši" MinWidth="90" Margin="0,0,6,0" Click="ObrisiNepolozeni_Click"/>
+                        <Button Content="Polaganje" MinWidth="110" Click="DodajUPolozene_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="NepolozeniPredmetiDataGrid"
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              SelectionMode="Single"
+                              IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Šifra predmeta" Binding="{Binding SifraPredmeta}" Width="*"/>
+                            <DataGridTextColumn Header="Naziv predmeta" Binding="{Binding NazivPredmeta}" Width="2*"/>
+                            <DataGridTextColumn Header="ESPB" Binding="{Binding ESPBBodovi}" Width="Auto"/>
+                            <DataGridTextColumn Header="Godina studija" Binding="{Binding GodinaStudije}" Width="Auto"/>
+                            <DataGridTextColumn Header="Semestar" Binding="{Binding Semestar}" Width="Auto"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+        <!-- DNO: Potvrdi/Otkaži -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+            <Button x:Name="ConfirmButton" Content="Potvrdi" Width="110" Margin="0,0,8,0" Click="ConfirmButton_Click"/>
+            <Button x:Name="CancelButton"  Content="Otkaži"  Width="110" Click="CancelButton_Click"/>
+        </StackPanel>
+
+        <!-- ========= MODAL OVERLAY: “Unos ocene” ========= -->
+        <Grid x:Name="PolaganjeOverlay"
+              Background="#80000000"
+              Visibility="Collapsed"
+              Panel.ZIndex="10">
+            <Border Background="White" CornerRadius="6" Padding="16" Width="360"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    BorderBrush="#DDD" BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Unos ocene" Grid.ColumnSpan="2"
+                               FontWeight="SemiBold" FontSize="16" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="Šifra*" Grid.Row="1" VerticalAlignment="Center"/>
+                    <TextBox x:Name="DlgSifraText" Grid.Row="1" Grid.Column="1"
+                             IsReadOnly="True" Margin="6,0,0,6"/>
+
+                    <TextBlock Text="Naziv*" Grid.Row="2" VerticalAlignment="Center"/>
+                    <TextBox x:Name="DlgNazivText" Grid.Row="2" Grid.Column="1"
+                             IsReadOnly="True" Margin="6,0,0,6"/>
+
+                    <TextBlock Text="Ocena*" Grid.Row="3" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="DlgOcenaCombo" Grid.Row="3" Grid.Column="1" Margin="6,0,0,6">
+                        <ComboBoxItem Content="6"/>
+                        <ComboBoxItem Content="7"/>
+                        <ComboBoxItem Content="8"/>
+                        <ComboBoxItem Content="9"/>
+                        <ComboBoxItem Content="10"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Datum*" Grid.Row="4" VerticalAlignment="Center"/>
+                    <DatePicker x:Name="DlgDatumPicker" Grid.Row="4" Grid.Column="1" Margin="6,0,0,12"/>
+
+                    <StackPanel Grid.Row="5" Grid.ColumnSpan="2" Orientation="Horizontal"
+                                HorizontalAlignment="Right" Margin="0,8,0,0">
+                        <Button Content="Potvrdi" Width="90" Margin="0,0,6,0" Click="PotvrdiPolaganje_Click"/>
+                        <Button Content="Odustani" Width="90" Click="OdustaniPolaganje_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+        <!-- ========= /MODAL OVERLAY ========= -->
+
+
+    </Grid>
+</Window>

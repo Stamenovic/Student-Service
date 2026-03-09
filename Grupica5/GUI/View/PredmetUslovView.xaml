@@ -1,0 +1,41 @@
+﻿<Window x:Class="Gui.View.PredmetUslovView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Uslov po predmetima" Width="820" Height="540"
+        WindowStartupLocation="CenterOwner">
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8" VerticalAlignment="Center">
+            <TextBlock Text="Predmet A:" VerticalAlignment="Center"/>
+            <ComboBox x:Name="CmbA" Width="220" Margin="6,0,12,0"
+                DisplayMemberPath="NazivPredmeta" SelectedValuePath="SifraPredmeta"
+                SelectionChanged="Any_Changed"/>
+
+            <TextBlock Text="Predmet B:" VerticalAlignment="Center"/>
+            <ComboBox x:Name="CmbB" Width="220" Margin="6,0,12,0"
+                DisplayMemberPath="NazivPredmeta" SelectedValuePath="SifraPredmeta"
+                SelectionChanged="Any_Changed"/>
+
+            <ComboBox x:Name="CmbMode" Width="220" SelectionChanged="Any_Changed">
+                <ComboBoxItem Content="Slušaju oba (A ∩ B)"/>
+                <ComboBoxItem Content="Položio A i nije položio B"/>
+                <ComboBoxItem Content="Položio B i nije položio A"/>
+            </ComboBox>
+
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="Pretraga:" VerticalAlignment="Center"/>
+            <TextBox x:Name="SearchBox" Width="240" Margin="6,0,0,0" TextChanged="Any_Changed"/>
+        </StackPanel>
+
+        <DataGrid x:Name="RezultatiGrid" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Indeks"  Binding="{Binding Indeks}"  Width="130"/>
+                <DataGridTextColumn Header="Ime"     Binding="{Binding Ime}"     Width="*"/>
+                <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
+                <DataGridTextColumn Header="Status A" Binding="{Binding StatusA}" Width="140"/>
+                <DataGridTextColumn Header="Status B" Binding="{Binding StatusB}" Width="140"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
